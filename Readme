@@ -1,0 +1,178 @@
+Great 👍 — here is your **complete mini-project report** ready to submit / convert to PDF / use in PPT.
+
+---
+
+# 📄 PROJECT REPORT
+
+## Project 2: FinTech – Intelligent Document Processing using NLP
+
+### Project Title: **Legal Contract Entity Extractor (NER)**
+
+---
+
+# 1. Introduction
+
+In the FinTech industry, organizations handle thousands of legal and financial documents such as contracts, agreements, invoices, and compliance reports. Manual extraction of important information from these documents is time-consuming, error-prone, and inefficient.
+
+This project focuses on building an **Intelligent Document Processing (IDP) system using Natural Language Processing (NLP)** to automatically extract key entities from legal contract documents.
+
+The system converts scanned PDF contracts into machine-readable text using OCR and then applies **Named Entity Recognition (NER)** to extract structured information such as dates, payment amounts, parties involved, and termination clauses.
+
+---
+
+# 2. Objective
+
+The main objective of this project is:
+
+* To automate extraction of key information from legal contracts
+* To reduce manual document processing time
+* To improve accuracy and efficiency
+* To convert unstructured legal documents into structured JSON data
+* To build a working API-based intelligent document processing system
+
+---
+
+# 3. Problem Statement
+
+Financial and legal organizations receive large volumes of contracts daily. Extracting important information manually from each document leads to:
+
+* High operational cost
+* Slow processing
+* Human errors
+* Difficulty in searching and analytics
+
+This project solves the problem by building an **AI-based document processing pipeline** that automatically extracts important contract entities.
+
+---
+
+# 4. Technologies Used
+
+* Python
+* FastAPI (API development)
+* spaCy (NLP / Named Entity Recognition)
+* Tesseract OCR (Text extraction from images)
+* pdf2image (PDF → Image conversion)
+* Poppler (PDF rendering engine)
+* Regex (Rule-based extraction)
+* Uvicorn (ASGI server)
+
+---
+
+# 5. System Architecture / Workflow
+
+1. User uploads a contract PDF
+2. PDF is converted into images using Poppler
+3. OCR extracts raw text from images using Tesseract
+4. NLP model (spaCy NER) extracts entities from text
+5. Rule-based logic extracts termination clause
+6. Data is validated and structured
+7. Output returned in JSON format via FastAPI
+
+---
+
+# 6. Methodology
+
+## Step 1: OCR Processing
+
+The uploaded PDF document is converted into images and processed using Tesseract OCR to extract readable text.
+
+## Step 2: Named Entity Recognition
+
+The extracted text is passed through a spaCy NLP model to identify:
+
+* Dates
+* Money values
+* Organization names
+* Person names
+
+## Step 3: Rule-Based Extraction
+
+Regular expressions are used to extract termination clauses and validate data.
+
+## Step 4: API Integration
+
+FastAPI is used to create an endpoint `/extract` that accepts PDF input and returns structured JSON output.
+
+---
+
+# 7. Implementation Details
+
+## Input
+
+Legal Contract PDF document
+
+## Processing
+
+OCR → NLP → Validation
+
+## Output
+
+Structured JSON containing extracted entities.
+
+---
+
+# 8. Sample Output
+
+```json
+{
+  "entities": {
+    "dates": ["2024-01-15", "2025-01-15"],
+    "amounts": ["$50,000"],
+    "parties": ["ABC Corporation", "John Doe"],
+    "termination_clauses": [
+      "Termination: Either party may terminate this contract with 30 days written notice."
+    ]
+  }
+}
+```
+
+---
+
+# 9. Challenges Faced
+
+* Installing and configuring Poppler for PDF processing
+* Setting up Tesseract OCR correctly
+* Handling Unicode file path errors
+* Missing NLP language model (spaCy)
+* Debugging internal server errors
+* Handling scanned vs text-based PDFs
+
+---
+
+# 10. Results
+
+* Successfully built an end-to-end intelligent document processing system
+* Automated extraction of legal contract entities
+* Reduced manual processing effort
+* Generated structured machine-readable output
+* Achieved reliable extraction for standard contract formats
+
+---
+
+# 11. Applications
+
+* FinTech document automation
+* Legal contract analysis
+* Compliance monitoring
+* Invoice and agreement processing
+* Document digitization and analytics
+
+---
+
+# 12. Future Enhancements
+
+* Train custom NER model for higher accuracy
+* Extract additional fields (penalties, obligations, contract type)
+* Add frontend UI dashboard
+* Deploy system on cloud
+* Integrate with database and search engine
+* Support multiple document formats (DOCX, scanned images)
+
+---
+
+# 13. Conclusion
+
+The **Legal Contract Entity Extractor** demonstrates how NLP and OCR can be combined to build an intelligent document processing system for FinTech applications. The system successfully extracts important entities from unstructured legal contracts and converts them into structured data, improving efficiency, accuracy, and automation in document handling.
+
+---
+
